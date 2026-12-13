@@ -9,7 +9,7 @@ import os
 # class
 import utility
 
-GENOGROVE_ORDER = 64 # order of the grove B+ tree; the CLI default of 3 is a degenerate tree
+GENOGROVE_ORDER = 64 # order of the grove B+ tree, passed explicitly (the CLI default since v0.28.0; 3 before, a degenerate tree)
 
 def tool_call(call, logfile):
     logfile.write(f"Executing: {call}\n")
