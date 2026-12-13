@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797141756273,
+  "lastUpdate": 1797142790285,
   "repoUrl": "https://github.com/ylab-hi/segmeter",
   "entries": {
     "Smoke (relative to bedtools)": [
@@ -6414,6 +6414,1332 @@ window.BENCHMARK_DATA = {
             "value": 1.0677248550000513,
             "unit": "seconds",
             "extra": "{\"samples_seconds\": [1.0678542650000509, 1.0677248550000513, 1.0574235750000298], \"comparison_samples\": [1.0678542650000509, 1.0677248550000513, 1.0574235750000298]}"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "richard.schaefer@northwestern.edu",
+            "name": "Richard A. Schäfer",
+            "username": "riasc"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "d78e586bad148d449e9abca760937ec662d9fd24",
+          "message": "Release v0.16.0 (#84)",
+          "timestamp": "2026-12-13T00:14:55-06:00",
+          "tree_id": "7da96721e7a408d38c6b5247639466a8914ecd1a",
+          "url": "https://github.com/ylab-hi/segmeter/commit/d78e586bad148d449e9abca760937ec662d9fd24"
+        },
+        "date": 1797142789911,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "ailist/10K/basic/3p-partial_100%",
+            "value": 0.5510340226817879,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00828, 0.00826, 0.00823], \"comparison_samples\": [0.5479814692256783, 0.5510340226817879, 0.5527199462726662]}"
+          },
+          {
+            "name": "ailist/10K/basic/5p-partial_100%",
+            "value": 0.5514266755142667,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00831, 0.00837, 0.0082], \"comparison_samples\": [0.5467105263157894, 0.558, 0.5441274054412741]}"
+          },
+          {
+            "name": "ailist/10K/basic/contained_100%",
+            "value": 0.5211090107120353,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00836, 0.00826, 0.00827], \"comparison_samples\": [0.5179677819083023, 0.520478890989288, 0.5240811153358682]}"
+          },
+          {
+            "name": "ailist/10K/basic/enclosed_100%",
+            "value": 0.49373881932021463,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00832, 0.00827, 0.00828], \"comparison_samples\": [0.4940617577197149, 0.49314251639833034, 0.5039561777236762]}"
+          },
+          {
+            "name": "ailist/10K/basic/left-adjacent-gap_100%",
+            "value": 0.60679970436068,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00866, 0.00821, 0.0082], \"comparison_samples\": [0.6400591278640059, 0.6059040590405904, 0.6114839671886653]}"
+          },
+          {
+            "name": "ailist/10K/basic/mid-gap1_100%",
+            "value": 0.6191570881226054,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00808, 0.00811, 0.00797], \"comparison_samples\": [0.623938223938224, 0.6143939393939394, 0.6107279693486589]}"
+          },
+          {
+            "name": "ailist/10K/basic/mid-gap2_100%",
+            "value": 0.5972323379461035,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00837, 0.0082, 0.00816], \"comparison_samples\": [0.6227678571428572, 0.5972323379461035, 0.5943190094683176]}"
+          },
+          {
+            "name": "ailist/10K/basic/perfect-gap_100%",
+            "value": 0.5899854862119013,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00826, 0.00811, 0.00813], \"comparison_samples\": [0.608695652173913, 0.5821966977745872, 0.5899854862119013]}"
+          },
+          {
+            "name": "ailist/10K/basic/perfect_100%",
+            "value": 0.5096038415366145,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00849, 0.00859, 0.00839], \"comparison_samples\": [0.5096038415366145, 0.5156062424969988, 0.4973325429756965]}"
+          },
+          {
+            "name": "ailist/10K/basic/right-adjacent-gap_100%",
+            "value": 0.5866372980910426,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00808, 0.00799, 0.00798], \"comparison_samples\": [0.6149162861491628, 0.5849194729136165, 0.5859030837004404]}"
+          },
+          {
+            "name": "ailist/10K/complex/mult_100bin",
+            "value": 0.5170399221032133,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00531, 0.00522, 0.00531], \"comparison_samples\": [0.5033175355450237, 0.514792899408284, 0.5170399221032133]}"
+          },
+          {
+            "name": "awk/10K/basic/3p-partial_100%",
+            "value": 74.29219479653102,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.10253, 1.11364, 1.13225], \"comparison_samples\": [72.9669093315685, 74.29219479653102, 76.04096709200806]}"
+          },
+          {
+            "name": "awk/10K/basic/5p-partial_100%",
+            "value": 73.64764432647644,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.15887, 1.10987, 1.10566], \"comparison_samples\": [76.24144736842106, 73.99133333333333, 73.36828135368282]}"
+          },
+          {
+            "name": "awk/10K/basic/contained_100%",
+            "value": 69.4354127284184,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.10194, 1.12076, 1.09901], \"comparison_samples\": [68.27385377942997, 70.62129804662887, 69.64575411913816]}"
+          },
+          {
+            "name": "awk/10K/basic/enclosed_100%",
+            "value": 67.391771019678,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.14166, 1.13016, 1.10789], \"comparison_samples\": [67.79453681710213, 67.391771019678, 67.43091905051735]}"
+          },
+          {
+            "name": "awk/10K/basic/left-adjacent-gap_100%",
+            "value": 81.40354767184036,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.10817, 1.10139, 1.09395], \"comparison_samples\": [81.90465631929047, 81.28339483394835, 81.57718120805369]}"
+          },
+          {
+            "name": "awk/10K/basic/mid-gap1_100%",
+            "value": 85.70114942528735,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.1184, 1.19069, 1.11613], \"comparison_samples\": [86.36293436293437, 90.20378787878788, 85.5272030651341]}"
+          },
+          {
+            "name": "awk/10K/basic/mid-gap2_100%",
+            "value": 80.7414420975965,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.10785, 1.16751, 1.10858], \"comparison_samples\": [82.42931547619047, 85.03350327749455, 80.7414420975965]}"
+          },
+          {
+            "name": "awk/10K/basic/perfect-gap_100%",
+            "value": 81.15312046444122,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.11829, 1.12412, 1.09735], \"comparison_samples\": [82.40899042004422, 80.69777458722183, 79.63352685050798]}"
+          },
+          {
+            "name": "awk/10K/basic/perfect_100%",
+            "value": 67.74309723889556,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.1286, 1.13266, 1.10727], \"comparison_samples\": [67.74309723889556, 67.98679471788715, 65.63544754001185]}"
+          },
+          {
+            "name": "awk/10K/basic/right-adjacent-gap_100%",
+            "value": 82.31057268722466,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.12107, 1.12639, 1.11073], \"comparison_samples\": [85.31735159817352, 82.45900439238653, 81.55139500734214]}"
+          },
+          {
+            "name": "awk/10K/complex/mult_100bin",
+            "value": 5.573515092502435,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0566, 0.06025, 0.05724], \"comparison_samples\": [5.3649289099526065, 5.941814595660749, 5.573515092502435]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/3p-partial_100%",
+            "value": 1.438959306204136,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02169, 0.02157, 0.0215], \"comparison_samples\": [1.4354731965585705, 1.438959306204136, 1.4439220953660172]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/5p-partial_100%",
+            "value": 1.424684804246848,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02156, 0.02131, 0.02147], \"comparison_samples\": [1.4184210526315788, 1.4206666666666667, 1.424684804246848]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/contained_100%",
+            "value": 1.3692501575299307,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02173, 0.02177, 0.02155], \"comparison_samples\": [1.34634448574969, 1.3717706364209201, 1.3656527249683144]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/enclosed_100%",
+            "value": 1.3225998807394155,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02221, 0.02218, 0.02163], \"comparison_samples\": [1.3188836104513064, 1.3225998807394155, 1.3164942178940962]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/left-adjacent-gap_100%",
+            "value": 1.3495934959349591,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01836, 0.01826, 0.01821], \"comparison_samples\": [1.3569844789356984, 1.34760147601476, 1.3579418344519016]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/mid-gap1_100%",
+            "value": 1.3915708812260534,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01826, 0.01785, 0.01816], \"comparison_samples\": [1.41003861003861, 1.3522727272727273, 1.3915708812260534]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/mid-gap2_100%",
+            "value": 1.3211944646758922,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01828, 0.01795, 0.01814], \"comparison_samples\": [1.3601190476190477, 1.3073561544064094, 1.3211944646758922]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/perfect-gap_100%",
+            "value": 1.3301886792452828,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01864, 0.01833, 0.01829], \"comparison_samples\": [1.3736182756079587, 1.31586503948313, 1.3272859216255442]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/perfect_100%",
+            "value": 1.3091236494597838,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02261, 0.02166, 0.02181], \"comparison_samples\": [1.3571428571428572, 1.3001200480192074, 1.2928275044457618]}"
+          },
+          {
+            "name": "bedmaps/10K/basic/right-adjacent-gap_100%",
+            "value": 1.3487518355359767,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01843, 0.01837, 0.01815], \"comparison_samples\": [1.402587519025875, 1.3448023426061493, 1.3325991189427313]}"
+          },
+          {
+            "name": "bedmaps/10K/complex/mult_100bin",
+            "value": 1.4323271665043817,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01467, 0.01487, 0.01471], \"comparison_samples\": [1.390521327014218, 1.4664694280078896, 1.4323271665043817]}"
+          },
+          {
+            "name": "bedops/10K/basic/3p-partial_100%",
+            "value": 1.3275517011340894,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01975, 0.0199, 0.0199], \"comparison_samples\": [1.3070814030443414, 1.3275517011340894, 1.3364674278038953]}"
+          },
+          {
+            "name": "bedops/10K/basic/5p-partial_100%",
+            "value": 1.3271400132714002,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02, 0.02015, 0.01996], \"comparison_samples\": [1.3157894736842106, 1.3433333333333335, 1.3244857332448572]}"
+          },
+          {
+            "name": "bedops/10K/basic/contained_100%",
+            "value": 1.2766225582860744,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02026, 0.01986, 0.0203], \"comparison_samples\": [1.2552664188351919, 1.2514177693761814, 1.2864385297845373]}"
+          },
+          {
+            "name": "bedops/10K/basic/enclosed_100%",
+            "value": 1.2015503875968994,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02015, 0.01989, 0.02017], \"comparison_samples\": [1.1965558194774346, 1.186046511627907, 1.2276323797930615]}"
+          },
+          {
+            "name": "bedops/10K/basic/left-adjacent-gap_100%",
+            "value": 1.327420546932742,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01811, 0.01787, 0.01796], \"comparison_samples\": [1.3385070214338508, 1.318819188191882, 1.3392990305741983]}"
+          },
+          {
+            "name": "bedops/10K/basic/mid-gap1_100%",
+            "value": 1.3785440613026818,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01779, 0.01799, 0.01803], \"comparison_samples\": [1.3737451737451738, 1.3628787878787878, 1.3816091954022989]}"
+          },
+          {
+            "name": "bedops/10K/basic/mid-gap2_100%",
+            "value": 1.3131828113619812,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01781, 0.01803, 0.01804], \"comparison_samples\": [1.3251488095238095, 1.3131828113619812, 1.3139111434814277]}"
+          },
+          {
+            "name": "bedops/10K/basic/perfect-gap_100%",
+            "value": 1.325834542815675,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01828, 0.018, 0.01827], \"comparison_samples\": [1.3470891672807663, 1.292175161521895, 1.325834542815675]}"
+          },
+          {
+            "name": "bedops/10K/basic/perfect_100%",
+            "value": 1.2244897959183674,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02037, 0.02051, 0.0204], \"comparison_samples\": [1.222689075630252, 1.2310924369747898, 1.209247184350919]}"
+          },
+          {
+            "name": "bedops/10K/basic/right-adjacent-gap_100%",
+            "value": 1.3201174743024964,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01798, 0.01792, 0.01868], \"comparison_samples\": [1.3683409436834093, 1.3118594436310393, 1.37151248164464]}"
+          },
+          {
+            "name": "bedops/10K/complex/mult_100bin",
+            "value": 1.4264849074975658,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01464, 0.01507, 0.01465], \"comparison_samples\": [1.3876777251184833, 1.4861932938856017, 1.4264849074975658]}"
+          },
+          {
+            "name": "bedtk/10K/basic/3p-partial_100%",
+            "value": 0.41294196130753835,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00619, 0.00632, 0.0061], \"comparison_samples\": [0.40966247518199866, 0.4216144096064043, 0.40967092008059103]}"
+          },
+          {
+            "name": "bedtk/10K/basic/5p-partial_100%",
+            "value": 0.418049104180491,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00617, 0.00632, 0.0063], \"comparison_samples\": [0.40592105263157896, 0.42133333333333334, 0.418049104180491]}"
+          },
+          {
+            "name": "bedtk/10K/basic/contained_100%",
+            "value": 0.3963453056080655,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00629, 0.00633, 0.00621], \"comparison_samples\": [0.3897149938042131, 0.39886578449905485, 0.39353612167300384]}"
+          },
+          {
+            "name": "bedtk/10K/basic/enclosed_100%",
+            "value": 0.370304114490161,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00621, 0.0063, 0.00621], \"comparison_samples\": [0.3687648456057007, 0.3756708407871199, 0.37796713329275716]}"
+          },
+          {
+            "name": "bedtk/10K/basic/left-adjacent-gap_100%",
+            "value": 0.3946784922394678,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00534, 0.00535, 0.00525], \"comparison_samples\": [0.3946784922394678, 0.3948339483394834, 0.39149888143176736]}"
+          },
+          {
+            "name": "bedtk/10K/basic/mid-gap1_100%",
+            "value": 0.41455938697318007,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00541, 0.00544, 0.00517], \"comparison_samples\": [0.41776061776061774, 0.41212121212121217, 0.3961685823754789]}"
+          },
+          {
+            "name": "bedtk/10K/basic/mid-gap2_100%",
+            "value": 0.3903860160233067,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00631, 0.00536, 0.00523], \"comparison_samples\": [0.46949404761904756, 0.3903860160233067, 0.3809176984705026]}"
+          },
+          {
+            "name": "bedtk/10K/basic/perfect-gap_100%",
+            "value": 0.3896952104499274,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0054, 0.00537, 0.00532], \"comparison_samples\": [0.39793662490788506, 0.3854989231873654, 0.386066763425254]}"
+          },
+          {
+            "name": "bedtk/10K/basic/perfect_100%",
+            "value": 0.385954381752701,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00643, 0.00649, 0.00639], \"comparison_samples\": [0.385954381752701, 0.38955582232893154, 0.3787788974510966]}"
+          },
+          {
+            "name": "bedtk/10K/basic/right-adjacent-gap_100%",
+            "value": 0.38619676945668135,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00526, 0.00537, 0.00521], \"comparison_samples\": [0.4003044140030441, 0.39311859443631036, 0.3825256975036711]}"
+          },
+          {
+            "name": "bedtk/10K/complex/mult_100bin",
+            "value": 0.4099318403115872,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00421, 0.00426, 0.00398], \"comparison_samples\": [0.3990521327014218, 0.42011834319526625, 0.38753651411879264]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/3p-partial_100%",
+            "value": 1.0013342228152102,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01545, 0.01495, 0.01501], \"comparison_samples\": [1.0225016545334216, 0.9973315543695798, 1.0080591000671593]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/5p-partial_100%",
+            "value": 1.0072992700729928,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01525, 0.01518, 0.01497], \"comparison_samples\": [1.0032894736842104, 1.012, 0.9933642999336431]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/contained_100%",
+            "value": 0.9779458097038438,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01552, 0.01568, 0.01533], \"comparison_samples\": [0.9615861214374225, 0.9880277252678009, 0.9714828897338403]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/enclosed_100%",
+            "value": 0.9194991055456171,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01545, 0.01542, 0.01517], \"comparison_samples\": [0.917458432304038, 0.9194991055456171, 0.9233110164333536]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/left-adjacent-gap_100%",
+            "value": 1.0613451589061345,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01445, 0.01436, 0.01431], \"comparison_samples\": [1.0679970436067996, 1.059778597785978, 1.0671140939597314]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/mid-gap1_100%",
+            "value": 1.09272030651341,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01447, 0.01426, 0.01413], \"comparison_samples\": [1.1173745173745173, 1.0803030303030303, 1.0827586206896551]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/mid-gap2_100%",
+            "value": 1.0335032774945376,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0144, 0.01419, 0.01406], \"comparison_samples\": [1.0714285714285714, 1.0335032774945376, 1.0240349599417335]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/perfect-gap_100%",
+            "value": 1.039187227866473,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0146, 0.01428, 0.01432], \"comparison_samples\": [1.0759027266028003, 1.0251256281407035, 1.039187227866473]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/perfect_100%",
+            "value": 0.920768307322929,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0157, 0.0153, 0.01534], \"comparison_samples\": [0.942376950780312, 0.9183673469387754, 0.9093064611736811]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/basic/right-adjacent-gap_100%",
+            "value": 1.0983847283406754,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01502, 0.01496, 0.01411], \"comparison_samples\": [1.1430745814307457, 1.0951683748169838, 1.0359765051395007]}"
+          },
+          {
+            "name": "bedtk_sorted/10K/complex/mult_100bin",
+            "value": 0.6445959104186952,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00677, 0.00662, 0.00636], \"comparison_samples\": [0.6417061611374407, 0.6528599605522682, 0.6192794547224928]}"
+          },
+          {
+            "name": "bedtools/10K/basic/3p-partial_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01511, 0.01499, 0.01489], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/5p-partial_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0152, 0.015, 0.01507], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/contained_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01614, 0.01587, 0.01578], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/enclosed_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01684, 0.01677, 0.01643], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/left-adjacent-gap_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01353, 0.01355, 0.01341], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/mid-gap1_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01295, 0.0132, 0.01305], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/mid-gap2_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01344, 0.01373, 0.01373], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/perfect-gap_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01357, 0.01393, 0.01378], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/perfect_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01666, 0.01666, 0.01687], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/basic/right-adjacent-gap_100%",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01314, 0.01366, 0.01362], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools/10K/complex/mult_100bin",
+            "value": 1,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01055, 0.01014, 0.01027], \"comparison_samples\": [1.0, 1.0, 1.0]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/3p-partial_100%",
+            "value": 1.23949299533022,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0186, 0.01845, 0.01858], \"comparison_samples\": [1.2309728656518861, 1.2308205470313542, 1.2478173270651443]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/5p-partial_100%",
+            "value": 1.2395487723954877,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01868, 0.01869, 0.01859], \"comparison_samples\": [1.2289473684210526, 1.246, 1.2335766423357664]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/contained_100%",
+            "value": 1.1789540012602395,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01871, 0.01899, 0.01851], \"comparison_samples\": [1.1592317224287485, 1.1965973534971646, 1.173003802281369]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/enclosed_100%",
+            "value": 1.1431127012522362,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01926, 0.01917, 0.01858], \"comparison_samples\": [1.1437054631828978, 1.1431127012522362, 1.1308581862446743]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/left-adjacent-gap_100%",
+            "value": 1.29490022172949,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01752, 0.01778, 0.01655], \"comparison_samples\": [1.29490022172949, 1.3121771217712177, 1.2341536167039522]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/mid-gap1_100%",
+            "value": 1.3218390804597702,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01814, 0.01725, 0.01665], \"comparison_samples\": [1.4007722007722008, 1.3068181818181819, 1.2758620689655173]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/mid-gap2_100%",
+            "value": 1.2374362709395486,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01748, 0.01699, 0.01666], \"comparison_samples\": [1.300595238095238, 1.2374362709395486, 1.2134013109978152]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/perfect-gap_100%",
+            "value": 1.2779390420899854,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01761, 0.01768, 0.01679], \"comparison_samples\": [1.2977155490051584, 1.269203158650395, 1.2184325108853409]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/perfect_100%",
+            "value": 1.137454981992797,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01902, 0.01895, 0.01885], \"comparison_samples\": [1.141656662665066, 1.137454981992797, 1.117368109069354]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/basic/right-adjacent-gap_100%",
+            "value": 1.2922173274596183,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01765, 0.0176, 0.01662], \"comparison_samples\": [1.3432267884322677, 1.2884333821376281, 1.2202643171806167]}"
+          },
+          {
+            "name": "bedtools_sorted/10K/complex/mult_100bin",
+            "value": 1.195715676728335,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01279, 0.01228, 0.01214], \"comparison_samples\": [1.2123222748815166, 1.2110453648915187, 1.1820837390457644]}"
+          },
+          {
+            "name": "genogrove/10K/basic/3p-partial_100%",
+            "value": 0.6877918612408273,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01024, 0.01031, 0.01033], \"comparison_samples\": [0.6776968894771674, 0.6877918612408273, 0.6937541974479516]}"
+          },
+          {
+            "name": "genogrove/10K/basic/5p-partial_100%",
+            "value": 0.6861313868613139,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01034, 0.01045, 0.01023], \"comparison_samples\": [0.6802631578947369, 0.6966666666666667, 0.6788321167883211]}"
+          },
+          {
+            "name": "genogrove/10K/basic/contained_100%",
+            "value": 0.6540642722117203,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01025, 0.01048, 0.01038], \"comparison_samples\": [0.6350681536555142, 0.6603654694391935, 0.6577946768060837]}"
+          },
+          {
+            "name": "genogrove/10K/basic/enclosed_100%",
+            "value": 0.6171735241502683,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01035, 0.01051, 0.01025], \"comparison_samples\": [0.6146080760095012, 0.6267143709004174, 0.6238587948874011]}"
+          },
+          {
+            "name": "genogrove/10K/basic/left-adjacent-gap_100%",
+            "value": 0.6858832224685883,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00928, 0.00925, 0.00937], \"comparison_samples\": [0.6858832224685883, 0.6826568265682657, 0.6987322893363161]}"
+          },
+          {
+            "name": "genogrove/10K/basic/mid-gap1_100%",
+            "value": 0.7011494252873562,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00915, 0.00922, 0.00907], \"comparison_samples\": [0.7065637065637066, 0.6984848484848486, 0.6950191570881226]}"
+          },
+          {
+            "name": "genogrove/10K/basic/mid-gap2_100%",
+            "value": 0.6955571740713765,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00955, 0.00909, 0.01001], \"comparison_samples\": [0.7105654761904762, 0.6620538965768391, 0.729060451565914]}"
+          },
+          {
+            "name": "genogrove/10K/basic/perfect-gap_100%",
+            "value": 0.6756168359941945,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00949, 0.00931, 0.00911], \"comparison_samples\": [0.6993367722918202, 0.6683417085427136, 0.6611030478955007]}"
+          },
+          {
+            "name": "genogrove/10K/basic/perfect_100%",
+            "value": 0.6446578631452581,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01074, 0.01059, 0.01074], \"comparison_samples\": [0.6446578631452581, 0.6356542617046819, 0.6366330764671013]}"
+          },
+          {
+            "name": "genogrove/10K/basic/right-adjacent-gap_100%",
+            "value": 0.671071953010279,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00945, 0.00914, 0.00893], \"comparison_samples\": [0.7191780821917808, 0.6691068814055637, 0.6556534508076358]}"
+          },
+          {
+            "name": "genogrove/10K/complex/mult_100bin",
+            "value": 0.807205452775073,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00849, 0.00829, 0.00827], \"comparison_samples\": [0.8047393364928909, 0.8175542406311638, 0.8052580331061343]}"
+          },
+          {
+            "name": "gia/10K/basic/3p-partial_100%",
+            "value": 0.9339559706470981,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.014, 0.01412, 0.01393], \"comparison_samples\": [0.9265387160820648, 0.9419613075383589, 0.9355271994627267]}"
+          },
+          {
+            "name": "gia/10K/basic/5p-partial_100%",
+            "value": 0.9343065693430658,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01399, 0.01408, 0.0142], \"comparison_samples\": [0.9203947368421053, 0.9386666666666668, 0.9422694094226941]}"
+          },
+          {
+            "name": "gia/10K/basic/contained_100%",
+            "value": 0.8991808443604286,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01415, 0.01434, 0.01427], \"comparison_samples\": [0.8767038413878562, 0.9035916824196598, 0.9043092522179975]}"
+          },
+          {
+            "name": "gia/10K/basic/enclosed_100%",
+            "value": 0.8527131782945736,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0143, 0.01433, 0.0141], \"comparison_samples\": [0.84916864608076, 0.8545020870602267, 0.8581862446743761]}"
+          },
+          {
+            "name": "gia/10K/basic/left-adjacent-gap_100%",
+            "value": 0.9327420546932741,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01238, 0.01294, 0.01262], \"comparison_samples\": [0.9150036954915004, 0.9549815498154982, 0.9410887397464578]}"
+          },
+          {
+            "name": "gia/10K/basic/mid-gap1_100%",
+            "value": 0.9693486590038314,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01249, 0.01334, 0.01265], \"comparison_samples\": [0.9644787644787645, 1.0106060606060605, 0.9693486590038314]}"
+          },
+          {
+            "name": "gia/10K/basic/mid-gap2_100%",
+            "value": 0.9366351056081573,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01311, 0.01286, 0.01273], \"comparison_samples\": [0.9754464285714285, 0.9366351056081573, 0.9271667880553534]}"
+          },
+          {
+            "name": "gia/10K/basic/perfect-gap_100%",
+            "value": 0.9332365747460086,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01256, 0.01345, 0.01286], \"comparison_samples\": [0.9255711127487104, 0.9655419956927495, 0.9332365747460086]}"
+          },
+          {
+            "name": "gia/10K/basic/perfect_100%",
+            "value": 0.875750300120048,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01459, 0.01465, 0.01452], \"comparison_samples\": [0.875750300120048, 0.8793517406962784, 0.8606994665085952]}"
+          },
+          {
+            "name": "gia/10K/basic/right-adjacent-gap_100%",
+            "value": 0.9530102790014684,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01265, 0.01338, 0.01298], \"comparison_samples\": [0.9627092846270928, 0.979502196193265, 0.9530102790014684]}"
+          },
+          {
+            "name": "gia/10K/complex/mult_100bin",
+            "value": 0.9834469328140214,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01015, 0.0101, 0.01], \"comparison_samples\": [0.962085308056872, 0.9960552268244576, 0.9737098344693282]}"
+          },
+          {
+            "name": "giggle/10K/basic/3p-partial_100%",
+            "value": 51.29553035356905,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.76892, 0.7902, 0.76782], \"comparison_samples\": [50.88815354070152, 52.715143428952636, 51.56615177971793]}"
+          },
+          {
+            "name": "giggle/10K/basic/5p-partial_100%",
+            "value": 51.3662906436629,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.77409, 0.78736, 0.76752], \"comparison_samples\": [50.92697368421052, 52.49066666666666, 50.93032514930325]}"
+          },
+          {
+            "name": "giggle/10K/basic/contained_100%",
+            "value": 48.41209829867675,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.76828, 0.78019, 0.7683], \"comparison_samples\": [47.600991325898384, 49.16131064902332, 48.68821292775666]}"
+          },
+          {
+            "name": "giggle/10K/basic/enclosed_100%",
+            "value": 46.05485986881336,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.77234, 0.78102, 0.7653], \"comparison_samples\": [45.86342042755344, 46.57245080500895, 46.579427875836885]}"
+          },
+          {
+            "name": "giggle/10K/basic/left-adjacent-gap_100%",
+            "value": 3.0849963045084996,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.04214, 0.04174, 0.04053], \"comparison_samples\": [3.1145602365114557, 3.0804428044280443, 3.0223713646532437]}"
+          },
+          {
+            "name": "giggle/10K/basic/mid-gap1_100%",
+            "value": 3.114176245210728,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.04064, 0.04172, 0.04003], \"comparison_samples\": [3.1382239382239385, 3.1606060606060606, 3.067432950191571]}"
+          },
+          {
+            "name": "giggle/10K/basic/mid-gap2_100%",
+            "value": 2.9533867443554263,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0414, 0.04003, 0.04055], \"comparison_samples\": [3.080357142857143, 2.9155134741442104, 2.9533867443554263]}"
+          },
+          {
+            "name": "giggle/10K/basic/perfect-gap_100%",
+            "value": 2.9804063860667633,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.04302, 0.04008, 0.04107], \"comparison_samples\": [3.170228445099484, 2.8772433596554197, 2.9804063860667633]}"
+          },
+          {
+            "name": "giggle/10K/basic/perfect_100%",
+            "value": 46.30192076830732,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.77139, 0.79095, 0.768], \"comparison_samples\": [46.30192076830732, 47.475990396158466, 45.524599881446356]}"
+          },
+          {
+            "name": "giggle/10K/basic/right-adjacent-gap_100%",
+            "value": 3.066079295154185,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.04176, 0.04215, 0.04107], \"comparison_samples\": [3.1780821917808217, 3.0856515373352855, 3.0154185022026434]}"
+          },
+          {
+            "name": "giggle/10K/complex/mult_100bin",
+            "value": 163.73515092502436,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [1.68156, 1.69808, 1.68107], \"comparison_samples\": [159.38957345971562, 167.46351084812625, 163.68743914313535]}"
+          },
+          {
+            "name": "granges/10K/basic/3p-partial_100%",
+            "value": 0.9126084056037358,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01368, 0.01367, 0.01369], \"comparison_samples\": [0.9053606882859033, 0.9119412941961308, 0.9194089993284084]}"
+          },
+          {
+            "name": "granges/10K/basic/5p-partial_100%",
+            "value": 0.9163901791639018,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01381, 0.01378, 0.01384], \"comparison_samples\": [0.9085526315789473, 0.9186666666666667, 0.9183808891838089]}"
+          },
+          {
+            "name": "granges/10K/basic/contained_100%",
+            "value": 0.8638941398865785,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01363, 0.01379, 0.01371], \"comparison_samples\": [0.8444857496902105, 0.8689350976685571, 0.8688212927756654]}"
+          },
+          {
+            "name": "granges/10K/basic/enclosed_100%",
+            "value": 0.8187239117471675,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01373, 0.01393, 0.01366], \"comparison_samples\": [0.8153206650831353, 0.8306499701848539, 0.8314059646987219]}"
+          },
+          {
+            "name": "granges/10K/basic/left-adjacent-gap_100%",
+            "value": 0.597930524759793,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00794, 0.00809, 0.00811], \"comparison_samples\": [0.5868440502586844, 0.5970479704797048, 0.6047725577926919]}"
+          },
+          {
+            "name": "granges/10K/basic/mid-gap1_100%",
+            "value": 0.6191570881226054,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00795, 0.00811, 0.00808], \"comparison_samples\": [0.613899613899614, 0.6143939393939394, 0.6191570881226054]}"
+          },
+          {
+            "name": "granges/10K/basic/mid-gap2_100%",
+            "value": 0.5819373634377277,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00799, 0.00796, 0.00801], \"comparison_samples\": [0.5944940476190477, 0.5797523670793883, 0.5833940276766205]}"
+          },
+          {
+            "name": "granges/10K/basic/perfect-gap_100%",
+            "value": 0.5921625544267054,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00816, 0.00828, 0.00815], \"comparison_samples\": [0.6013264554163597, 0.5944005743000718, 0.5914368650217706]}"
+          },
+          {
+            "name": "granges/10K/basic/perfect_100%",
+            "value": 0.846938775510204,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01411, 0.01414, 0.01396], \"comparison_samples\": [0.846938775510204, 0.8487394957983192, 0.8275044457617072]}"
+          },
+          {
+            "name": "granges/10K/basic/right-adjacent-gap_100%",
+            "value": 0.5954478707782672,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00811, 0.00823, 0.00811], \"comparison_samples\": [0.6171993911719938, 0.6024890190336749, 0.5954478707782672]}"
+          },
+          {
+            "name": "granges/10K/complex/mult_100bin",
+            "value": 0.937682570593963,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.00954, 0.00963, 0.00964], \"comparison_samples\": [0.9042654028436019, 0.9497041420118343, 0.9386562804284323]}"
+          },
+          {
+            "name": "igd/10K/basic/3p-partial_100%",
+            "value": 1.324216144096064,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01985, 0.01987, 0.01979], \"comparison_samples\": [1.3136995367306419, 1.325550366911274, 1.3290799194089993]}"
+          },
+          {
+            "name": "igd/10K/basic/5p-partial_100%",
+            "value": 1.3271400132714002,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.0199, 0.02, 0.02003], \"comparison_samples\": [1.3092105263157896, 1.3333333333333335, 1.3291307232913072]}"
+          },
+          {
+            "name": "igd/10K/basic/contained_100%",
+            "value": 1.2728418399495904,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02031, 0.02015, 0.0202], \"comparison_samples\": [1.258364312267658, 1.269691241335854, 1.2801013941698354]}"
+          },
+          {
+            "name": "igd/10K/basic/enclosed_100%",
+            "value": 1.2701252236135956,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02145, 0.02118, 0.0213], \"comparison_samples\": [1.27375296912114, 1.262969588550984, 1.2964090079123554]}"
+          },
+          {
+            "name": "igd/10K/basic/left-adjacent-gap_100%",
+            "value": 1.376940133037694,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01869, 0.01841, 0.01863], \"comparison_samples\": [1.3813747228381372, 1.3586715867158672, 1.389261744966443]}"
+          },
+          {
+            "name": "igd/10K/basic/mid-gap1_100%",
+            "value": 1.403831417624521,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01832, 0.01815, 0.01857], \"comparison_samples\": [1.4146718146718147, 1.375, 1.4229885057471263]}"
+          },
+          {
+            "name": "igd/10K/basic/mid-gap2_100%",
+            "value": 1.3335761107064823,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01842, 0.01823, 0.01831], \"comparison_samples\": [1.3705357142857142, 1.3277494537509105, 1.3335761107064823]}"
+          },
+          {
+            "name": "igd/10K/basic/perfect-gap_100%",
+            "value": 1.3751814223512338,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01895, 0.01896, 0.01884], \"comparison_samples\": [1.3964627855563745, 1.3610911701363964, 1.367198838896952]}"
+          },
+          {
+            "name": "igd/10K/basic/perfect_100%",
+            "value": 1.2815126050420167,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.02135, 0.02149, 0.02116], \"comparison_samples\": [1.2815126050420167, 1.2899159663865545, 1.254297569650267]}"
+          },
+          {
+            "name": "igd/10K/basic/right-adjacent-gap_100%",
+            "value": 1.3612334801762116,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01872, 0.01854, 0.01845], \"comparison_samples\": [1.4246575342465753, 1.3572474377745243, 1.354625550660793]}"
+          },
+          {
+            "name": "igd/10K/complex/mult_100bin",
+            "value": 1.0759493670886078,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01095, 0.01107, 0.01105], \"comparison_samples\": [1.037914691943128, 1.091715976331361, 1.0759493670886078]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/3p-partial_100%",
+            "value": 17.510340226817878,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.25772, 0.27464, 0.26248], \"comparison_samples\": [17.056254136333553, 18.321547698465643, 17.62793821356615]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/5p-partial_100%",
+            "value": 17.156602521566025,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.25855, 0.2715, 0.2567], \"comparison_samples\": [17.00986842105263, 18.1, 17.03384207033842]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/contained_100%",
+            "value": 14.229363579080026,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.22582, 0.23853, 0.22329], \"comparison_samples\": [13.991325898389094, 15.030245746691872, 14.150190114068442]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/enclosed_100%",
+            "value": 17.298151460942158,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.29009, 0.29181, 0.2857], \"comparison_samples\": [17.22624703087886, 17.40071556350626, 17.38892270237371]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/left-adjacent-gap_100%",
+            "value": 16.091648189209163,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.21772, 0.22394, 0.2133], \"comparison_samples\": [16.091648189209163, 16.526937269372695, 15.906040268456374]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/mid-gap1_100%",
+            "value": 16.577777777777776,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.2162, 0.22378, 0.21634], \"comparison_samples\": [16.694980694980696, 16.953030303030303, 16.577777777777776]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/mid-gap2_100%",
+            "value": 15.93663510560816,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.21881, 0.2251, 0.21104], \"comparison_samples\": [16.280505952380953, 16.394756008739986, 15.370721048798254]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/perfect-gap_100%",
+            "value": 15.589259796806967,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.21435, 0.22361, 0.21482], \"comparison_samples\": [15.79587324981577, 16.05240488155061, 15.589259796806967]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/perfect_100%",
+            "value": 15.60564225690276,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.25999, 0.27191, 0.25372], \"comparison_samples\": [15.60564225690276, 16.32112845138055, 15.03971547125074]}"
+          },
+          {
+            "name": "intervaltree/10K/basic/right-adjacent-gap_100%",
+            "value": 15.906020558002936,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.21664, 0.2273, 0.21242], \"comparison_samples\": [16.487062404870624, 16.6398243045388, 15.596182085168868]}"
+          },
+          {
+            "name": "intervaltree/10K/complex/mult_100bin",
+            "value": 30.908471275559883,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.31743, 0.32646, 0.30808], \"comparison_samples\": [30.08815165876777, 32.19526627218935, 29.998052580331063]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/3p-partial_100%",
+            "value": 16.04469646430954,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.24051, 0.24202, 0.23774], \"comparison_samples\": [15.917273328921244, 16.145430286857906, 15.966420416386837]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/5p-partial_100%",
+            "value": 15.812873258128734,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23774, 0.23869, 0.2383], \"comparison_samples\": [15.640789473684212, 15.912666666666668, 15.812873258128734]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/contained_100%",
+            "value": 14.981096408317581,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23705, 0.23938, 0.23775], \"comparison_samples\": [14.687112763320942, 15.083805923125396, 15.066539923954373]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/enclosed_100%",
+            "value": 14.315444245676805,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.24007, 0.24236, 0.2368], \"comparison_samples\": [14.255938242280285, 14.451997614788311, 14.412659768715764]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/left-adjacent-gap_100%",
+            "value": 17.404286770140427,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23527, 0.23986, 0.23548], \"comparison_samples\": [17.38876570583888, 17.701845018450186, 17.560029828486204]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/mid-gap1_100%",
+            "value": 18.284291187739463,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23729, 0.23861, 0.24371], \"comparison_samples\": [18.323552123552123, 18.07651515151515, 18.67509578544061]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/mid-gap2_100%",
+            "value": 17.308084486525857,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.24275, 0.23764, 0.23636], \"comparison_samples\": [18.061755952380953, 17.308084486525857, 17.214857975236708]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/perfect-gap_100%",
+            "value": 17.30188679245283,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23963, 0.23842, 0.23716], \"comparison_samples\": [17.658806190125276, 17.115577889447238, 17.21044992743106]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/perfect_100%",
+            "value": 14.793517406962785,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.24452, 0.24646, 0.25167], \"comparison_samples\": [14.677070828331331, 14.793517406962785, 14.918197984588026]}"
+          },
+          {
+            "name": "polars_bio/10K/basic/right-adjacent-gap_100%",
+            "value": 17.62481644640235,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.23829, 0.24005, 0.24465], \"comparison_samples\": [18.134703196347033, 17.57320644216691, 17.962555066079297]}"
+          },
+          {
+            "name": "polars_bio/10K/complex/mult_100bin",
+            "value": 23.21713729308666,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.24049, 0.23516, 0.23844], \"comparison_samples\": [22.795260663507108, 23.191321499013807, 23.21713729308666]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/3p-partial_100%",
+            "value": 7.401601067378252,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.11304, 0.11077, 0.11095], \"comparison_samples\": [7.481138318994044, 7.38959306204136, 7.451309603760913]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/5p-partial_100%",
+            "value": 7.305242203052422,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.11009, 0.10994, 0.11043], \"comparison_samples\": [7.2427631578947365, 7.3293333333333335, 7.327803583278036]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/contained_100%",
+            "value": 7.051669817265281,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.11258, 0.11157, 0.11191], \"comparison_samples\": [6.975216852540272, 7.030245746691873, 7.091888466413182]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/enclosed_100%",
+            "value": 6.622540250447227,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.11106, 0.11074, 0.11107], \"comparison_samples\": [6.595011876484561, 6.603458556946929, 6.7601947656725505]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/left-adjacent-gap_100%",
+            "value": 7.271988174427199,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.10017, 0.09593, 0.09839], \"comparison_samples\": [7.403547671840355, 7.079704797047971, 7.337061894108874]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/mid-gap1_100%",
+            "value": 7.391570881226054,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.09797, 0.09568, 0.09646], \"comparison_samples\": [7.565250965250965, 7.248484848484849, 7.391570881226054]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/mid-gap2_100%",
+            "value": 7.03932993445011,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.09665, 0.09626, 0.09675], \"comparison_samples\": [7.191220238095238, 7.010924981791697, 7.046613255644575]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/perfect-gap_100%",
+            "value": 6.94267053701016,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.09654, 0.09537, 0.09567], \"comparison_samples\": [7.114222549742078, 6.846374730796842, 6.94267053701016]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/perfect_100%",
+            "value": 6.59423769507803,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.11131, 0.10971, 0.10986], \"comparison_samples\": [6.681272509003601, 6.585234093637455, 6.5121517486662714]}"
+          },
+          {
+            "name": "pygenogrove/10K/basic/right-adjacent-gap_100%",
+            "value": 7.050660792951542,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.09617, 0.09603, 0.09558], \"comparison_samples\": [7.318873668188736, 7.0300146412884335, 7.0176211453744495]}"
+          },
+          {
+            "name": "pygenogrove/10K/complex/mult_100bin",
+            "value": 7.583252190847128,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.07788, 0.07921, 0.07668], \"comparison_samples\": [7.3819905213270145, 7.81163708086785, 7.4664070107108085]}"
+          },
+          {
+            "name": "tabix/10K/basic/3p-partial_100%",
+            "value": 11.649099399599733,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.1754, 0.17462, 0.17432], \"comparison_samples\": [11.608206485771012, 11.649099399599733, 11.707186030893217]}"
+          },
+          {
+            "name": "tabix/10K/basic/5p-partial_100%",
+            "value": 11.696748506967486,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.1754, 0.17627, 0.17721], \"comparison_samples\": [11.539473684210526, 11.751333333333335, 11.75912408759124]}"
+          },
+          {
+            "name": "tabix/10K/basic/contained_100%",
+            "value": 11.192186515437934,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.17762, 0.17829, 0.17722], \"comparison_samples\": [11.004956629491945, 11.234404536862005, 11.23067173637516]}"
+          },
+          {
+            "name": "tabix/10K/basic/enclosed_100%",
+            "value": 10.464519976147884,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.1753, 0.17549, 0.17745], \"comparison_samples\": [10.409738717339668, 10.464519976147884, 10.800365185636032]}"
+          },
+          {
+            "name": "tabix/10K/basic/left-adjacent-gap_100%",
+            "value": 12.922394678492239,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.17567, 0.17284, 0.17484], \"comparison_samples\": [12.983739837398373, 12.755719557195572, 13.038031319910514]}"
+          },
+          {
+            "name": "tabix/10K/basic/mid-gap1_100%",
+            "value": 13.306513409961685,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.17365, 0.17311, 0.17524], \"comparison_samples\": [13.40926640926641, 13.11439393939394, 13.428352490421455]}"
+          },
+          {
+            "name": "tabix/10K/basic/mid-gap2_100%",
+            "value": 12.7319737800437,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.17481, 0.17527, 0.17231], \"comparison_samples\": [13.006696428571427, 12.76547705753824, 12.549890750182083]}"
+          },
+          {
+            "name": "tabix/10K/basic/perfect-gap_100%",
+            "value": 12.597968069666182,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.1736, 0.1712, 0.17396], \"comparison_samples\": [12.792925571112749, 12.290021536252691, 12.624092888243831]}"
+          },
+          {
+            "name": "tabix/10K/basic/perfect_100%",
+            "value": 10.572629051620646,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.17935, 0.17395, 0.17614], \"comparison_samples\": [10.76530612244898, 10.441176470588234, 10.441019561351512]}"
+          },
+          {
+            "name": "tabix/10K/basic/right-adjacent-gap_100%",
+            "value": 12.831130690161526,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.1755, 0.17442, 0.17476], \"comparison_samples\": [13.356164383561643, 12.768667642752561, 12.831130690161526]}"
+          },
+          {
+            "name": "tabix/10K/complex/mult_100bin",
+            "value": 0.9707887049659202,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01008, 0.00987, 0.00997], \"comparison_samples\": [0.9554502369668246, 0.9733727810650888, 0.9707887049659202]}"
+          },
+          {
+            "name": "ucsc/10K/basic/3p-partial_100%",
+            "value": 0.9853235490326885,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01486, 0.01458, 0.01477], \"comparison_samples\": [0.9834546657842488, 0.9726484322881921, 0.9919408999328408]}"
+          },
+          {
+            "name": "ucsc/10K/basic/5p-partial_100%",
+            "value": 0.9814200398142003,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01507, 0.01479, 0.01469], \"comparison_samples\": [0.9914473684210526, 0.986, 0.9747843397478434]}"
+          },
+          {
+            "name": "ucsc/10K/basic/contained_100%",
+            "value": 0.9382482671707626,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01493, 0.01456, 0.01489], \"comparison_samples\": [0.9250309789343246, 0.9174543163201009, 0.9435994930291509]}"
+          },
+          {
+            "name": "ucsc/10K/basic/enclosed_100%",
+            "value": 0.8956469886702445,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01502, 0.01523, 0.01478], \"comparison_samples\": [0.8919239904988123, 0.9081693500298151, 0.8995739500912964]}"
+          },
+          {
+            "name": "ucsc/10K/basic/left-adjacent-gap_100%",
+            "value": 0.9549150036954914,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01318, 0.01286, 0.01292], \"comparison_samples\": [0.9741315594974131, 0.9490774907749078, 0.9634601043997016]}"
+          },
+          {
+            "name": "ucsc/10K/basic/mid-gap1_100%",
+            "value": 0.9708812260536398,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01291, 0.01267, 0.01224], \"comparison_samples\": [0.9969111969111969, 0.959848484848485, 0.9379310344827585]}"
+          },
+          {
+            "name": "ucsc/10K/basic/mid-gap2_100%",
+            "value": 0.9337217771303715,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01282, 0.01333, 0.01262], \"comparison_samples\": [0.9538690476190476, 0.9708667152221413, 0.9191551347414421]}"
+          },
+          {
+            "name": "ucsc/10K/basic/perfect-gap_100%",
+            "value": 0.9470246734397678,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01305, 0.01344, 0.013], \"comparison_samples\": [0.9616801768607222, 0.9648241206030151, 0.9433962264150942]}"
+          },
+          {
+            "name": "ucsc/10K/basic/perfect_100%",
+            "value": 0.9369747899159664,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01598, 0.01561, 0.01556], \"comparison_samples\": [0.9591836734693877, 0.9369747899159664, 0.922347362181387]}"
+          },
+          {
+            "name": "ucsc/10K/basic/right-adjacent-gap_100%",
+            "value": 0.9493392070484582,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01293, 0.01343, 0.01265], \"comparison_samples\": [0.9840182648401826, 0.9831625183016105, 0.9287812041116006]}"
+          },
+          {
+            "name": "ucsc/10K/complex/mult_100bin",
+            "value": 1.1723466407010712,
+            "unit": "ratio to bedtools",
+            "extra": "{\"samples_seconds\": [0.01204, 0.01252, 0.01172], \"comparison_samples\": [1.1412322274881517, 1.2347140039447733, 1.1411879259980526]}"
+          },
+          {
+            "name": "ailist/all/end-to-end/wall",
+            "value": 0.7579962739999928,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7506961169999613, 0.7665335020000157, 0.7579962739999928], \"comparison_samples\": [0.7506961169999613, 0.7665335020000157, 0.7579962739999928]}"
+          },
+          {
+            "name": "awk/all/end-to-end/wall",
+            "value": 11.913803470000005,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [11.913803470000005, 12.03216809700001, 11.786675942999977], \"comparison_samples\": [11.913803470000005, 12.03216809700001, 11.786675942999977]}"
+          },
+          {
+            "name": "bedmaps/all/end-to-end/wall",
+            "value": 0.8707774129999848,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.873958636999987, 0.865831930000013, 0.8707774129999848], \"comparison_samples\": [0.873958636999987, 0.865831930000013, 0.8707774129999848]}"
+          },
+          {
+            "name": "bedops/all/end-to-end/wall",
+            "value": 0.8524622720000252,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.8524622720000252, 0.8534901489999811, 0.8453723629999672], \"comparison_samples\": [0.8524622720000252, 0.8534901489999811, 0.8453723629999672]}"
+          },
+          {
+            "name": "bedtk/all/end-to-end/wall",
+            "value": 0.697879055000044,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7038653679999811, 0.697879055000044, 0.6850523399999702], \"comparison_samples\": [0.7038653679999811, 0.697879055000044, 0.6850523399999702]}"
+          },
+          {
+            "name": "bedtk_sorted/all/end-to-end/wall",
+            "value": 0.7942720440000244,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7901838020000014, 0.8123353800000359, 0.7942720440000244], \"comparison_samples\": [0.7901838020000014, 0.8123353800000359, 0.7942720440000244]}"
+          },
+          {
+            "name": "bedtools/all/end-to-end/wall",
+            "value": 0.7820571600000221,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7769371929999807, 0.7831776230000287, 0.7820571600000221], \"comparison_samples\": [0.7769371929999807, 0.7831776230000287, 0.7820571600000221]}"
+          },
+          {
+            "name": "bedtools_sorted/all/end-to-end/wall",
+            "value": 0.8309072739999692,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.841205911999964, 0.8309072739999692, 0.8267656009999769], \"comparison_samples\": [0.841205911999964, 0.8309072739999692, 0.8267656009999769]}"
+          },
+          {
+            "name": "genogrove/all/end-to-end/wall",
+            "value": 0.6657496639999749,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.6554929419999667, 0.6722230690000401, 0.6657496639999749], \"comparison_samples\": [0.6554929419999667, 0.6722230690000401, 0.6657496639999749]}"
+          },
+          {
+            "name": "gia/all/end-to-end/wall",
+            "value": 0.7397108509999839,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7397108509999839, 0.7475809149999577, 0.7359848799999895], \"comparison_samples\": [0.7397108509999839, 0.7475809149999577, 0.7359848799999895]}"
+          },
+          {
+            "name": "giggle/all/end-to-end/wall",
+            "value": 6.517302509999979,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [6.517302509999979, 6.621487225999999, 6.49175260200002], \"comparison_samples\": [6.517302509999979, 6.621487225999999, 6.49175260200002]}"
+          },
+          {
+            "name": "granges/all/end-to-end/wall",
+            "value": 0.7243384750000246,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.7243384750000246, 0.7303769189999798, 0.7179926640000076], \"comparison_samples\": [0.7243384750000246, 0.7303769189999798, 0.7179926640000076]}"
+          },
+          {
+            "name": "igd/all/end-to-end/wall",
+            "value": 1.1784247199999527,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [1.1778700450000201, 1.183447641999976, 1.1784247199999527], \"comparison_samples\": [1.1778700450000201, 1.183447641999976, 1.1784247199999527]}"
+          },
+          {
+            "name": "intervaltree/all/end-to-end/wall",
+            "value": 3.3204326180000407,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [3.3204326180000407, 3.4596015100000272, 3.29148387500004], \"comparison_samples\": [3.3204326180000407, 3.4596015100000272, 3.29148387500004]}"
+          },
+          {
+            "name": "polars_bio/all/end-to-end/wall",
+            "value": 3.207820598000012,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [3.1968866349999985, 3.210298276000003, 3.207820598000012], \"comparison_samples\": [3.1968866349999985, 3.210298276000003, 3.207820598000012]}"
+          },
+          {
+            "name": "pygenogrove/all/end-to-end/wall",
+            "value": 1.6718874420000134,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [1.6903337649999912, 1.6718874420000134, 1.6598004939999669], \"comparison_samples\": [1.6903337649999912, 1.6718874420000134, 1.6598004939999669]}"
+          },
+          {
+            "name": "segmeter/all/simulation/wall",
+            "value": 1.3480883640000343,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [1.3480883640000343], \"comparison_samples\": [1.3480883640000343]}"
+          },
+          {
+            "name": "tabix/all/end-to-end/wall",
+            "value": 2.4269872689999943,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [2.434637596000016, 2.419123216999992, 2.4269872689999943], \"comparison_samples\": [2.434637596000016, 2.419123216999992, 2.4269872689999943]}"
+          },
+          {
+            "name": "ucsc/all/end-to-end/wall",
+            "value": 0.7988475340000036,
+            "unit": "seconds",
+            "extra": "{\"samples_seconds\": [0.8036689450000267, 0.7988475340000036, 0.7979183579999471], \"comparison_samples\": [0.8036689450000267, 0.7988475340000036, 0.7979183579999471]}"
           }
         ]
       }
