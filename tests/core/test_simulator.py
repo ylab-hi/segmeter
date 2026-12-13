@@ -153,7 +153,7 @@ def test_chains():
         truth = rows("chain/truth/chain-match/1000.tsv")
         assert len(truth) == len(queries)
         assert {(name.rsplit("_", 1)[1], cls) for name, _, cls, _, _ in truth} == {
-            ("exact", "full"), ("subchain", "contained"), ("skipped", "partial"), ("shifted", "partial"), ("overlap", "partial"), ("none", ".")}
+            ("exact", "full"), ("subchain", "contained"), ("skipped", "partial"), ("shifted", "partial"), ("none", ".")}
         for name, chain, cls, matched, total in truth:
             blocks = queries[name]
             hits = [overlapped(*block) for block in blocks]

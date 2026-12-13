@@ -282,13 +282,6 @@ class SimBED:
                         shifted = [list(block) for block in blocks]
                         shifted[j][side] += (-1 if side else 1) * rng.randint(1, blocks[j][1] - blocks[j][0] - 1)
                         matches.append((free_ends(map(tuple, shifted)), "shifted", "partial", n - 1))
-                        # every compared boundary moved: the blocks overlap their members, none matches
-                        moved = []
-                        for j, (start, end) in enumerate(blocks):
-                            a = rng.randint(1, end - start - 2) if j > 0 else 0
-                            b = rng.randint(1, end - start - 1 - a) if j < n - 1 else 0
-                            moved.append((start + a, end - b))
-                        matches.append((free_ends(moved), "overlap", "partial", 0))
                     if n >= 3 and all(lo < hi for lo, hi in gaps): # a chain in the gaps of this one: no member under any block
                         matches.append(([inside(*gap) for gap in gaps], "none", ".", 0))
 

@@ -157,7 +157,6 @@ chain_2_exact	chain_2	full	10	10
 chain_2_subchain	chain_2	contained	6	6
 chain_2_skipped	chain_2	partial	9	9
 chain_2_shifted	chain_2	partial	9	10
-chain_2_overlap	chain_2	partial	0	10
 chain_2_none	.	.	0	9
 ```
 
@@ -167,7 +166,6 @@ chain_2_none	.	.	0	9
 | `subchain` | a run of at least two neighbouring members, not all (chains of three or more) | `contained` |
 | `skipped` | every member but an inner one (chains of three or more) | `partial` |
 | `shifted` | every member, one compared boundary moved into its member | `partial` |
-| `overlap` | every member, every compared boundary moved into its member: the blocks overlap, none matches | `partial` |
 | `none` | one block in every gap between the members (chains of three or more): no member under any block | no match |
 
 ### Benchmark mode
