@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 # [Unreleased]
+
+# [0.16.0]
 ## Changed
 - The `genogrove` container is pinned to genogrove v0.28.0 (was v0.26.1) and pygenogrove 0.11.0 (was 0.9.0, now built against v0.28.0); polars-bio is unchanged. Upstream changed the `.gg` format twice (format 0.4 in v0.27.0, a small BED payload in v0.28.0), so an index written by a 0.15.0 image is rejected and `bench/<benchname>/genogrove/idx` must be re-created; `idx` builds the trees with bulk insert, the overlap search skips subtrees that cannot overlap and `isec` writes its rows in blocks. The commands are unchanged: `-k 64` is still passed explicitly, although it is the CLI default since v0.28.0. The measured values of `genogrove` (index time, index size, query time, memory) and `pygenogrove` change, so they are not comparable with results from the 0.15.0 image; on the 1,063,878 ENCODE intervals queried against themselves (one run, emulated amd64) the index step went from 2.5 s, 358 MB RSS and a 14.2 MB index to 1.2 s, 93 MB and 7.9 MB, the query from 1.2 s and 294 MB to 0.7 s and 90 MB, with identical output. The other tools (also those of the other three images) and the simulated data are unchanged ([#82](https://github.com/ylab-hi/segmeter/pull/82))
 
