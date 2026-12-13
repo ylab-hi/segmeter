@@ -276,8 +276,8 @@ versions of the published benchmark (images up to v0.14.x, see [Published benchm
 | GIGGLE | giggle | 0.6.3, upstream commit `215bf20` (2026-03), Ubuntu 24.04, system htslib 1.19 | 0.6.3, fork `riasc/giggle` at `1b7cb90`, Ubuntu 20.04 | `containers/giggle/Dockerfile`, git commit |
 | gia | rust-tools | 0.2.23, Rust 1.99.0 | 0.2.23, Rust 1.87.0 | `containers/rust-tools/Dockerfile`, cargo |
 | granges | rust-tools | 0.2.2, Rust 1.99.0 | 0.2.2, Rust 1.87.0 | `containers/rust-tools/Dockerfile`, cargo |
-| genogrove | genogrove | v0.28.0, built with `-DBUILD_CLI=ON` against the system htslib 1.19 | not benchmarked | `containers/genogrove/Dockerfile`, git tag |
-| pygenogrove | genogrove | 0.11.0 | not benchmarked | `containers/genogrove/Dockerfile`, pip |
+| genogrove | genogrove | v0.28.0 (v0.26.1 in the 0.15.0 image), built with `-DBUILD_CLI=ON` against the system htslib 1.19 | not benchmarked | `containers/genogrove/Dockerfile`, git tag |
+| pygenogrove | genogrove | 0.11.0 (0.9.0 in the 0.15.0 image) | not benchmarked | `containers/genogrove/Dockerfile`, pip |
 | polars-bio | genogrove | 0.36.2 with polars 1.44.2, DataFusion 53.0.0, pyarrow 24.0.0 | not benchmarked | `containers/genogrove/Dockerfile`, pip |
 | Python (harness) | all | 3.10 (others), 3.12 (giggle and genogrove, Ubuntu 24.04), 3.10 (rust-tools, Ubuntu 22.04) | 3.10 (others), 3.8 (giggle, Ubuntu 20.04), 3.10 (rust-tools) | base images |
 
