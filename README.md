@@ -26,7 +26,7 @@ segmeter reads a dataset of intervals from a file and evaluates the performance 
 In the simulation mode, segmeter generates of intervals (reference) and their corresponding basic and complex queries. This can be used as follows:
 
 ```
-segmeter sim -o DATADIR [-h] [-n INVLNUMS] [-m MAX_CHROMLEN] [-c SIMNAME] [-g GAPSIZE] [-i INTVLSIZE] [--max_span MAX_SPAN] [--seed SEED]
+segmeter sim -o DATADIR [-h] [-n INVLNUMS] [-m MAX_CHROMLEN] [-c SIMNAME] [-g GAPSIZE] [-i INTVLSIZE] [--max_span MAX_SPAN] [--seed SEED] [--chains]
 
 ```
 
@@ -40,6 +40,7 @@ segmeter sim -o DATADIR [-h] [-n INVLNUMS] [-m MAX_CHROMLEN] [-c SIMNAME] [-g GA
 | -i, --intvlsize | random size (min and max) of the intervals. Default is 100-10000 |
 | --max_span | maximum number of reference intervals that a complex query covers (a multiple of 10, at least 10, so that every span falls into one of the ten bins). Not limited by default. The output of the complex queries grows quadratically with the number of intervals per chromosome, so a limit (e.g., 1000) is recommended for more than 10K intervals |
 | --seed | seed of the random simulation. The same seed and parameters give the same data; a random seed is drawn by default. The seed used is written with the other parameters to `DATADIR/sim/simname/BED/<INTVLNUM>_parameters.txt` next to the data of each size, so any simulation can be repeated; the record is replaced with the data when a size is simulated again and kept when another size is added later. The sizes consume the random stream in order, so `-n 10K,100K --seed S` reproduces the `10K` files of `-n 10K --seed S`; to reproduce a size from a multi-size run, rerun the recorded `-n` list |
+| --chains | also simulate chains of reference intervals with the `chain-lookup` and `chain-match` queries (see [Chain](#chain)). Off by default; the reference, the basic and the complex queries are the same with and without it |
 
 This will generates output files in the 'DATADIR/sim/simname/BED' folder. The files are in BED format (currently the only supported format) and can be used for benchmarking. In particular, the filers are located in the following folders:
 
@@ -47,6 +48,7 @@ This will generates output files in the 'DATADIR/sim/simname/BED' folder. The fi
 DATADIR/sim/simname/BED/ref/ # reference intervals
 DATADIR/sim/simname/BED/basic/ # basic queries
 DATADIR/sim/simname/BED/complex/ # complex queries
+DATADIR/sim/simname/BED/chain/ # chains and chain queries (only with --chains)
 ```
 
 In addition, segmeter generates for each specified `INTVLNUM`, a file with the length of each simulated chromosome (`DATADIR/sim/simname/BED/<INTVLNUM>_chromlens.txt`),
@@ -116,6 +118,55 @@ chr11	90920	113986	mult_4	4
 chr11	136183	172964	mult_5	5
 chr11	236310	283001	mult_6	6
 ```
+
+#### Chain
+
+With `--chains`, `DATADIR/sim/simname/BED/chain` holds chains of reference intervals (like the exons of a transcript) and two
+query types for them ([#85](https://github.com/ylab-hi/segmeter/issues/85)). The benchmark mode does not run them yet. Consecutive
+intervals of the sorted reference are grouped into chains of 2 to 10 members; about 2% of the intervals stay without a chain. The
+chains have their own random stream, derived from the seed, so the other data does not change.
+
+```
+DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_links.tsv # one line per pair of neighbours in a chain: nameA, nameB, next:<chain>
+DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_chains.bed # the chains as BED12, one line per chain with its members as blocks (an interval without a chain is a line with one block)
+DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_heads.bed # the reference (BED4) plus one record per chain that spans it
+DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_heads_links.tsv # the links plus chain, first member, first:<chain>
+DATADIR/sim/simname/BED/chain/query/chain-lookup/<INTVLNUM>.bed # one interval per query (BED4)
+DATADIR/sim/simname/BED/chain/query/chain-match/<INTVLNUM>.bed # one chain per query (BED12)
+DATADIR/sim/simname/BED/chain/truth/<query_type>/<INTVLNUM>.tsv
+```
+
+The members of the chains are the intervals of `ref/<INTVLNUM>_sorted.bed`; the links files name them by their ID. The `heads`
+files are for tools that need a record for the chain itself (`genogrove match` starts a chain at its `first:<chain>` link).
+
+A `chain-lookup` query is a single interval, and the expected result is every member of the chain it overlaps. There is one query
+inside a member of every chain (`<chain>_member`), one inside a gap between two members (`<chain>_gap`, expected: nothing) and one
+inside every interval without a chain (`<interval>_lone`, expected: that interval). Like the basic queries, they are also sampled
+to 10-100% (`<INTVLNUM>_<PERCENT>p.bed`, in sorted order). The truth file lists the query, the chain and
+the expected intervals:
+```
+chain_1_member	chain_1	intvl_1157,intvl_1190,intvl_1219,intvl_1229,intvl_1242,intvl_1253
+chain_1_gap	.	.
+```
+
+A `chain-match` query is itself a chain, built from a reference chain by a known edit. A block of the query matches a member when
+start and end are equal; the start of the first block and the end of the last one are not compared. The truth file lists the
+query, the chain it has blocks on, the class, the number of matching blocks and the number of blocks:
+```
+chain_2_exact	chain_2	full	10	10
+chain_2_subchain	chain_2	contained	6	6
+chain_2_skipped	chain_2	partial	9	9
+chain_2_shifted	chain_2	partial	9	10
+chain_2_none	.	.	0	9
+```
+
+| Query | Built as | Class |
+| --- | --- | --- |
+| `exact` | every member | `full` |
+| `subchain` | a run of at least two neighbouring members, not all (chains of three or more) | `contained` |
+| `skipped` | every member but an inner one (chains of three or more) | `partial` |
+| `shifted` | every member, one compared boundary moved into its member | `partial` |
+| `none` | one block in every gap between the members (chains of three or more): no member under any block | no match |
 
 ### Benchmark mode
 

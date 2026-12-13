@@ -5,6 +5,16 @@ from pathlib import Path
 # class
 import utility
 
+CHAIN_LEN = (1, 10) # number of consecutive reference intervals in a chain (drawn per chain); 1 is an interval without a chain
+
+
+def bed12(chrom, blocks, name):
+    """One BED12 line for a chain of (start, end) blocks."""
+    start, end = blocks[0][0], blocks[-1][1]
+    return (f"{chrom}\t{start}\t{end}\t{name}\t0\t+\t{start}\t{end}\t0\t{len(blocks)}\t"
+            f"{','.join(str(e - s) for s, e in blocks)}\t{','.join(str(s - start) for s, _ in blocks)}\n")
+
+
 class SimBED:
     def __init__(self, options, intvlnums):
         self.options = options
@@ -137,6 +147,8 @@ class SimBED:
                 fh.write(f"seed\t{seed}\npython\t{platform.python_version()}\n") # the draws of `random` are an implementation detail of CPython
                 for key in ("intvlnums", "intvlsize", "gapsize", "max_chromlen", "max_span"):
                     fh.write(f"{key}\t{getattr(self.options, key)}\n")
+                if self.options.chains: # only with --chains, so the record of a default run is unchanged
+                    fh.write(f"chains\t{CHAIN_LEN[0]}-{CHAIN_LEN[1]}\n")
             datafiles = self.open_datafiles(label, refdir, truthdirs, querydirs)
 
             chroms = self.init_chroms()
@@ -182,6 +194,109 @@ class SimBED:
             fh_chrnums.close()
 
             self.sim_complex_queries(refdir, truthdirs, querydirs, num, label)
+
+            for stale in (outpath / "chain").rglob(f"{label}[._]*"): # chain data of an earlier run describes another reference
+                stale.unlink()
+            if self.options.chains:
+                self.sim_chain_queries(outpath, refdir, label, seed)
+
+    def sim_chain_queries(self, outpath, refdir, label, seed):
+        """Chain data (#85): consecutive intervals of the sorted reference are grouped into chains, and two query types
+        are written with their truth. chain-lookup: one interval inside a member (expected: every member of its chain),
+        inside a gap between two members (expected: nothing) or inside an interval without a chain (expected: that
+        interval). chain-match: a chain as one BED12 line, built from a reference chain by a known edit; a block matches
+        a member when start and end are equal, the start of the first and the end of the last block are free.
+        The members are read as half-open BED intervals, like the tools read them."""
+        rng = random.Random(f"{seed}:{label}:chain") # its own stream, so the other data is the same with and without --chains
+        with open(refdir / f"{label}_sorted.bed") as fh:
+            ref = [(chrom, int(start), int(end), name) for chrom, start, end, name in (line.split() for line in fh)]
+
+        dirs = {key: outpath / "chain" / sub for key, sub in [("ref", "ref"), ("q-lookup", "query/chain-lookup"),
+                ("q-match", "query/chain-match"), ("t-lookup", "truth/chain-lookup"), ("t-match", "truth/chain-match")]}
+        for path in dirs.values():
+            path.mkdir(parents=True, exist_ok=True)
+
+        def inside(lo, hi):
+            """a random interval [start, end) with lo <= start < end <= hi"""
+            start = rng.randint(lo, hi - 1)
+            return start, rng.randint(start + 1, hi)
+
+        def free_ends(blocks):
+            """the two outer ends are not compared: move them inside their member"""
+            blocks = list(blocks)
+            blocks[0] = (rng.randint(blocks[0][0], blocks[0][1] - 1), blocks[0][1])
+            blocks[-1] = (blocks[-1][0], rng.randint(blocks[-1][0] + 1, blocks[-1][1]))
+            return blocks
+
+        # the index of the members is built from ref/<label>_sorted.bed and <label>_links.tsv; the heads files add one
+        # span record per chain with a first:<chain> link, which `genogrove match` needs
+        with open(dirs["ref"] / f"{label}_links.tsv", "w") as links, open(dirs["ref"] / f"{label}_heads_links.tsv", "w") as heads_links, \
+             open(dirs["ref"] / f"{label}_heads.bed", "w") as heads, open(dirs["ref"] / f"{label}_chains.bed", "w") as chains, \
+             open(dirs["q-lookup"] / f"{label}.bed", "w") as q_lookup, open(dirs["t-lookup"] / f"{label}.tsv", "w") as t_lookup, \
+             open(dirs["q-match"] / f"{label}.bed", "w") as q_match, open(dirs["t-match"] / f"{label}.tsv", "w") as t_match:
+            i = chain_no = 0
+            while i < len(ref):
+                unit = [ref[i]] # the next 1 to 10 intervals of the same chromosome
+                size = rng.randint(*CHAIN_LEN)
+                while len(unit) < size and i + len(unit) < len(ref) and ref[i + len(unit)][0] == unit[0][0]:
+                    unit.append(ref[i + len(unit)])
+                i += len(unit)
+                chrom, names, blocks = unit[0][0], [member[3] for member in unit], [member[1:3] for member in unit]
+                n = len(unit)
+                gaps = [(blocks[j][1] + 1, blocks[j + 1][0] - 1) for j in range(n - 1)] # touches no member, also when read as closed
+                lookups, matches = [], [] # (start, end, name) and (blocks, name, class, matched): written sorted by position
+
+                if n == 1: # no chain: one block under its own name, so the BED12 file holds every interval
+                    chains.write(bed12(chrom, blocks, names[0]))
+                    heads.write(f"{chrom}\t{blocks[0][0]}\t{blocks[0][1]}\t{names[0]}\n")
+                    lookups.append((*inside(*blocks[0]), f"{names[0]}_lone"))
+                    t_lookup.write(f"{names[0]}_lone\t.\t{names[0]}\n")
+                else:
+                    chain_no += 1
+                    chain = f"chain_{chain_no}"
+                    chains.write(bed12(chrom, blocks, chain))
+                    heads.write(f"{chrom}\t{blocks[0][0]}\t{blocks[-1][1]}\t{chain}\n")
+                    heads.writelines(f"{chrom}\t{start}\t{end}\t{name}\n" for (start, end), name in zip(blocks, names))
+                    heads_links.write(f"{chain}\t{names[0]}\tfirst:{chain}\n")
+                    for a, b in zip(names, names[1:]):
+                        links.write(f"{a}\t{b}\tnext:{chain}\n")
+                        heads_links.write(f"{a}\t{b}\tnext:{chain}\n")
+
+                    lookups.append((*inside(*rng.choice(blocks)), f"{chain}_member"))
+                    t_lookup.write(f"{chain}_member\t{chain}\t{','.join(names)}\n")
+                    gap = rng.choice(gaps)
+                    if gap[0] < gap[1]:
+                        lookups.append((*inside(*gap), f"{chain}_gap"))
+                        t_lookup.write(f"{chain}_gap\t.\t.\n")
+
+                    if min(end - start for start, end in blocks) >= 3: # room to move a boundary and both ends
+                        matches.append((free_ends(blocks), "exact", "full", n))
+                        if n >= 3:
+                            k = rng.randint(2, n - 1)
+                            j = rng.randint(0, n - k)
+                            matches.append((free_ends(blocks[j:j + k]), "subchain", "contained", k))
+                            j = rng.randint(1, n - 2)
+                            matches.append((free_ends(blocks[:j] + blocks[j + 1:]), "skipped", "partial", n - 1))
+                        # one compared boundary moved into its member: the end of a block but the last, or the start of a block but the first
+                        j, side = rng.choice([(j, 1) for j in range(n - 1)] + [(j, 0) for j in range(1, n)])
+                        shifted = [list(block) for block in blocks]
+                        shifted[j][side] += (-1 if side else 1) * rng.randint(1, blocks[j][1] - blocks[j][0] - 1)
+                        matches.append((free_ends(map(tuple, shifted)), "shifted", "partial", n - 1))
+                    if n >= 3 and all(lo < hi for lo, hi in gaps): # a chain in the gaps of this one: no member under any block
+                        matches.append(([inside(*gap) for gap in gaps], "none", ".", 0))
+
+                q_lookup.writelines(f"{chrom}\t{start}\t{end}\t{name}\n" for start, end, name in sorted(lookups))
+                for query, case, match_class, matched in sorted(matches, key=lambda m: (m[0][0][0], m[0][-1][1])):
+                    q_match.write(bed12(chrom, query, f"{chain}_{case}"))
+                    t_match.write(f"{chain}_{case}\t{'.' if case == 'none' else chain}\t{match_class}\t{matched}\t{len(query)}\n")
+
+        # random samples of 10%, 20%, ..., 100% of the lookup queries, like the basic queries; kept in sorted order
+        with open(dirs["q-lookup"] / f"{label}.bed") as fh:
+            lines = fh.readlines()
+        for subset in range(10, 101, 10):
+            picked = sorted(rng.sample(range(len(lines)), int(len(lines) * subset / 100)))
+            with open(dirs["q-lookup"] / f"{label}_{subset}p.bed", "w") as fh:
+                fh.writelines(lines[j] for j in picked)
 
     def sim_basic_queries(self, chroms, datafiles, intvl, rightgap):
         intvl_id = intvl["id"]
