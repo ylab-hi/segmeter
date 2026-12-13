@@ -121,13 +121,18 @@ def test_chains():
         for row in rows("chain/ref/1000_chains.bed"): # BED12: the blocks are the members, the span is the head
             chrom, start, name, count = row[0], int(row[1]), row[3], int(row[9])
             blocks = [(chrom, start + int(o), start + int(o) + int(s)) for s, o in zip(row[10].split(","), row[11].split(","))]
-            assert blocks == [ref[m] for m in members[name]] and count == len(blocks)
+            assert blocks == [ref[m] for m in members.get(name, [name])] and count == len(blocks) # an interval without a chain is one block
             assert heads[name] == (chrom, start, int(row[2])) == (chrom, blocks[0][1], blocks[-1][2])
+        assert {row[3] for row in rows("chain/ref/1000_chains.bed")} == set(members) | (set(ref) - set(chain_of))
 
         def overlapped(chrom, start, end): # half-open, as the tools read BED
             return [name for name, (c, s, e) in ref.items() if c == chrom and s < end and start < e]
 
-        lookup = {name: (chrom, int(start), int(end)) for chrom, start, end, name in rows("chain/query/chain-lookup/1000.bed")}
+        all_lookups = rows("chain/query/chain-lookup/1000.bed")
+        for subset in range(10, 101, 10): # the subsets are samples of the queries, in their order
+            sample = rows(f"chain/query/chain-lookup/1000_{subset}p.bed")
+            assert len(sample) == int(len(all_lookups) * subset / 100) and sample == [row for row in all_lookups if row in sample]
+        lookup = {name: (chrom, int(start), int(end)) for chrom, start, end, name in all_lookups}
         truth = rows("chain/truth/chain-lookup/1000.tsv")
         assert len(truth) == len(lookup) and {name.rsplit("_", 1)[1] for name in lookup} == {"member", "gap", "lone"}
         for name, chain, expected in truth:

@@ -246,7 +246,8 @@ class SimBED:
                 gaps = [(blocks[j][1] + 1, blocks[j + 1][0] - 1) for j in range(n - 1)] # touches no member, also when read as closed
                 lookups, matches = [], [] # (start, end, name) and (blocks, name, class, matched): written sorted by position
 
-                if n == 1: # no chain
+                if n == 1: # no chain: one block under its own name, so the BED12 file holds every interval
+                    chains.write(bed12(chrom, blocks, names[0]))
                     heads.write(f"{chrom}\t{blocks[0][0]}\t{blocks[0][1]}\t{names[0]}\n")
                     lookups.append((*inside(*blocks[0]), f"{names[0]}_lone"))
                     t_lookup.write(f"{names[0]}_lone\t.\t{names[0]}\n")
@@ -295,6 +296,14 @@ class SimBED:
                 for query, case, match_class, matched in sorted(matches, key=lambda m: (m[0][0][0], m[0][-1][1])):
                     q_match.write(bed12(chrom, query, f"{chain}_{case}"))
                     t_match.write(f"{chain}_{case}\t{'.' if case == 'none' else chain}\t{match_class}\t{matched}\t{len(query)}\n")
+
+        # random samples of 10%, 20%, ..., 100% of the lookup queries, like the basic queries; kept in sorted order
+        with open(dirs["q-lookup"] / f"{label}.bed") as fh:
+            lines = fh.readlines()
+        for subset in range(10, 101, 10):
+            picked = sorted(rng.sample(range(len(lines)), int(len(lines) * subset / 100)))
+            with open(dirs["q-lookup"] / f"{label}_{subset}p.bed", "w") as fh:
+                fh.writelines(lines[j] for j in picked)
 
     def sim_basic_queries(self, chroms, datafiles, intvl, rightgap):
         intvl_id = intvl["id"]

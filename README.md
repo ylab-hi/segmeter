@@ -128,7 +128,7 @@ chains have their own random stream, derived from the seed, so the other data do
 
 ```
 DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_links.tsv # one line per pair of neighbours in a chain: nameA, nameB, next:<chain>
-DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_chains.bed # the chains as BED12, one line per chain with its members as blocks
+DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_chains.bed # the chains as BED12, one line per chain with its members as blocks (an interval without a chain is a line with one block)
 DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_heads.bed # the reference (BED4) plus one record per chain that spans it
 DATADIR/sim/simname/BED/chain/ref/<INTVLNUM>_heads_links.tsv # the links plus chain, first member, first:<chain>
 DATADIR/sim/simname/BED/chain/query/chain-lookup/<INTVLNUM>.bed # one interval per query (BED4)
@@ -141,7 +141,8 @@ files are for tools that need a record for the chain itself (`genogrove match` s
 
 A `chain-lookup` query is a single interval, and the expected result is every member of the chain it overlaps. There is one query
 inside a member of every chain (`<chain>_member`), one inside a gap between two members (`<chain>_gap`, expected: nothing) and one
-inside every interval without a chain (`<interval>_lone`, expected: that interval). The truth file lists the query, the chain and
+inside every interval without a chain (`<interval>_lone`, expected: that interval). Like the basic queries, they are also sampled
+to 10-100% (`<INTVLNUM>_<PERCENT>p.bed`, in sorted order). The truth file lists the query, the chain and
 the expected intervals:
 ```
 chain_1_member	chain_1	intvl_1157,intvl_1190,intvl_1219,intvl_1229,intvl_1242,intvl_1253
